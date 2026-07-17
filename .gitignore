@@ -1,0 +1,4 @@
+data/runs/run-*.json
+data/runs/cli-*.json
+.DS_Store
+Thumbs.db

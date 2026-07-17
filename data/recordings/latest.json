@@ -1,0 +1,78 @@
+{
+  "id": "recording-1784323363078",
+  "name": "Process a supplier invoice",
+  "createdAt": "2026-07-17T21:22:43.078Z",
+  "source": "Ops Mirror guided recorder",
+  "events": [
+    {
+      "kind": "open_invoice",
+      "invoiceId": "INV-1042",
+      "app": "Vendor Inbox",
+      "at": "2026-07-17T21:22:41.515Z"
+    },
+    {
+      "kind": "extract_fields",
+      "fields": [
+        "vendor",
+        "amount",
+        "currency",
+        "dueDate",
+        "category"
+      ],
+      "app": "Vendor Inbox",
+      "at": "2026-07-17T21:22:41.824Z"
+    },
+    {
+      "kind": "switch_app",
+      "app": "Ledger",
+      "at": "2026-07-17T21:22:42.136Z"
+    },
+    {
+      "kind": "fill_field",
+      "field": "vendor",
+      "source": "vendor",
+      "app": "Ledger",
+      "at": "2026-07-17T21:22:42.136Z"
+    },
+    {
+      "kind": "fill_field",
+      "field": "amount",
+      "source": "amount",
+      "app": "Ledger",
+      "at": "2026-07-17T21:22:42.136Z"
+    },
+    {
+      "kind": "fill_field",
+      "field": "currency",
+      "source": "currency",
+      "app": "Ledger",
+      "at": "2026-07-17T21:22:42.137Z"
+    },
+    {
+      "kind": "fill_field",
+      "field": "dueDate",
+      "source": "dueDate",
+      "app": "Ledger",
+      "at": "2026-07-17T21:22:42.137Z"
+    },
+    {
+      "kind": "fill_field",
+      "field": "category",
+      "source": "category",
+      "app": "Ledger",
+      "at": "2026-07-17T21:22:42.137Z"
+    },
+    {
+      "kind": "create_expense",
+      "invoiceId": "INV-1042",
+      "app": "Ledger",
+      "at": "2026-07-17T21:22:42.447Z"
+    },
+    {
+      "kind": "archive_invoice",
+      "invoiceId": "INV-1042",
+      "app": "Vendor Inbox",
+      "at": "2026-07-17T21:22:42.754Z"
+    }
+  ]
+}

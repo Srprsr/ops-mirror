@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#132a2c" />
+    <title>Ops Mirror — Show it once. Replay it with proof.</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"><span></span></span>
+          <span>Ops Mirror</span>
+        </div>
+
+        <nav aria-label="Primary navigation">
+          <button class="nav-item active" type="button">
+            <span class="nav-icon">◇</span>
+            Mirror studio
+          </button>
+          <button class="nav-item" type="button" disabled>
+            <span class="nav-icon">↻</span>
+            Run history
+            <span class="soon">Soon</span>
+          </button>
+          <button class="nav-item" type="button" disabled>
+            <span class="nav-icon">⌁</span>
+            Connections
+            <span class="soon">Soon</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-note">
+          <div class="local-dot"></div>
+          <div>
+            <strong>Local-first</strong>
+            <span>No API key required</span>
+          </div>
+        </div>
+      </aside>
+
+      <main>
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Mirror studio</p>
+            <h1>Turn a demonstration into a dependable operation.</h1>
+          </div>
+          <div class="top-actions">
+            <span class="status-pill"><i></i> Ready to mirror</span>
+            <button class="icon-button" id="refresh-button" type="button" aria-label="Refresh project state">↻</button>
+          </div>
+        </header>
+
+        <section class="value-strip" aria-label="How Ops Mirror works">
+          <div class="value-step active">
+            <span>01</span>
+            <div><strong>Demonstrate</strong><small>Perform the process once</small></div>
+          </div>
+          <div class="connector"></div>
+          <div class="value-step">
+            <span>02</span>
+            <div><strong>Understand</strong><small>Codex extracts the rules</small></div>
+          </div>
+          <div class="connector"></div>
+          <div class="value-step">
+            <span>03</span>
+            <div><strong>Guard</strong><small>Review approvals and checks</small></div>
+          </div>
+          <div class="connector"></div>
+          <div class="value-step">
+            <span>04</span>
+            <div><strong>Replay</strong><small>Run with audit evidence</small></div>
+          </div>
+        </section>
+
+        <section class="metrics" aria-label="Workflow metrics">
+          <article>
+            <span class="metric-icon mint">◎</span>
+            <div><strong id="metric-actions">8</strong><small>recorded actions</small></div>
+          </article>
+          <article>
+            <span class="metric-icon amber">◆</span>
+            <div><strong id="metric-gates">1</strong><small>approval gate</small></div>
+          </article>
+          <article>
+            <span class="metric-icon blue">✓</span>
+            <div><strong id="metric-checks">2</strong><small>verified outcomes</small></div>
+          </article>
+          <article>
+            <span class="metric-icon violet">✦</span>
+            <div><strong>0</strong><small>API keys needed</small></div>
+          </article>
+        </section>
+
+        <div class="studio-grid">
+          <section class="panel recorder-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Demonstration</p>
+                <h2>Mirror recorder</h2>
+              </div>
+              <button class="record-button" id="record-button" type="button">
+                <span class="record-dot"></span>
+                <span>Start recording</span>
+              </button>
+            </div>
+
+            <div class="recording-banner hidden" id="recording-banner">
+              <span class="pulse"></span>
+              Recording every meaningful action
+              <strong id="event-count">0 actions</strong>
+            </div>
+
+            <div class="workspace-demo">
+              <article class="demo-app inbox-app">
+                <div class="demo-app-head">
+                  <span class="app-logo inbox-logo">V</span>
+                  <div><strong>Vendor Inbox</strong><small>3 invoices need attention</small></div>
+                  <span class="app-state">Source</span>
+                </div>
+                <div class="invoice-list" id="invoice-list"></div>
+                <div class="invoice-detail" id="invoice-detail">
+                  <p>Select an invoice to demonstrate the process.</p>
+                </div>
+              </article>
+
+              <div class="mirror-flow" aria-hidden="true"><span>→</span><small>mirror</small></div>
+
+              <article class="demo-app ledger-app">
+                <div class="demo-app-head">
+                  <span class="app-logo ledger-logo">L</span>
+                  <div><strong>Ledger</strong><small>Expense entry</small></div>
+                  <span class="app-state target">Target</span>
+                </div>
+                <form id="ledger-form">
+                  <label>Supplier<input id="ledger-vendor" name="vendor" placeholder="Select an invoice" readonly /></label>
+                  <div class="form-row">
+                    <label>Amount<input id="ledger-amount" name="amount" placeholder="0.00" readonly /></label>
+                    <label>Due date<input id="ledger-due" name="dueDate" placeholder="YYYY-MM-DD" readonly /></label>
+                  </div>
+                  <label>Category<input id="ledger-category" name="category" placeholder="Category" readonly /></label>
+                  <button class="secondary-button full" id="prepare-button" type="button" disabled>Prepare ledger entry</button>
+                  <button class="primary-button full" id="create-button" type="submit" disabled>Create expense</button>
+                </form>
+              </article>
+            </div>
+
+            <div class="action-trace">
+              <div class="trace-title"><strong>Live action trace</strong><small id="trace-hint">Start recording to create a fresh trace</small></div>
+              <div class="trace-events" id="trace-events"></div>
+            </div>
+          </section>
+
+          <section class="panel workflow-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Codex playbook</p>
+                <h2>Executable workflow</h2>
+              </div>
+              <span class="review-badge" id="review-badge">Codex-reviewed</span>
+            </div>
+
+            <div class="workflow-summary">
+              <div class="workflow-title-row">
+                <span class="workflow-glyph">⇄</span>
+                <div><strong id="workflow-name">Process supplier invoice</strong><small id="workflow-description">Loading workflow…</small></div>
+              </div>
+              <div class="workflow-actions">
+                <button class="secondary-button" id="compile-button" type="button">Compile baseline</button>
+                <button class="ghost-button" id="copy-prompt-button" type="button">Copy Codex prompt</button>
+              </div>
+            </div>
+
+            <div class="workflow-canvas" id="workflow-canvas"></div>
+
+            <div class="safety-card">
+              <span class="shield">◇</span>
+              <div>
+                <strong>Human authority stays intact</strong>
+                <p>Financial writes above <b>€1,000</b> pause before execution. Unknown actions fail closed.</p>
+              </div>
+            </div>
+
+            <div class="codex-callout">
+              <div class="codex-star">✦</div>
+              <div>
+                <strong>Compile with your existing Codex access</strong>
+                <p>Ask <code>$ops-mirror</code> to review the latest recording. No API key or runtime model bill.</p>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <section class="panel replay-panel">
+          <div class="panel-heading replay-heading">
+            <div>
+              <p class="eyebrow">Proof, not promises</p>
+              <h2>Replay and audit</h2>
+            </div>
+            <div class="run-controls">
+              <select id="replay-invoice" aria-label="Invoice to replay"></select>
+              <button class="primary-button" id="run-button" type="button">▶ Replay workflow</button>
+            </div>
+          </div>
+
+          <div class="empty-run" id="empty-run">
+            <span>▷</span>
+            <div><strong>Ready for a controlled replay</strong><p>Choose a different invoice. Ops Mirror will stop for approval when the rules require it.</p></div>
+          </div>
+          <div class="run-view hidden" id="run-view">
+            <div class="run-overview">
+              <div><span class="run-status" id="run-status">Running</span><strong id="run-title">Run</strong><small id="run-subtitle"></small></div>
+              <div class="run-proof"><b id="proof-count">0</b><span>evidence events</span></div>
+            </div>
+            <div class="timeline" id="timeline"></div>
+          </div>
+        </section>
+
+        <footer>
+          <span>Ops Mirror prototype · OpenAI Build Week 2026</span>
+          <span>Local data · Human approval · Verifiable outcomes</span>
+        </footer>
+      </main>
+    </div>
+
+    <div class="modal-backdrop hidden" id="approval-modal" role="dialog" aria-modal="true" aria-labelledby="approval-title">
+      <div class="modal-card">
+        <div class="modal-symbol">◆</div>
+        <p class="eyebrow">Human checkpoint</p>
+        <h2 id="approval-title">Approval required</h2>
+        <p id="approval-copy">A high-value ledger write needs your decision.</p>
+        <div class="approval-amount"><span id="approval-vendor">Atlas Freight</span><strong id="approval-amount">€1,840</strong></div>
+        <div class="modal-actions">
+          <button class="secondary-button" id="reject-button" type="button">Reject</button>
+          <button class="primary-button" id="approve-button" type="button">Approve and continue</button>
+        </div>
+        <small>Ops Mirror records this decision in the audit trail.</small>
+      </div>
+    </div>
+
+    <div class="toast-region" id="toast-region" aria-live="polite"></div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

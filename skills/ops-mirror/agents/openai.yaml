@@ -1,0 +1,6 @@
+interface:
+  display_name: "Ops Mirror"
+  short_description: "Record, compile, and replay verified workflows"
+  default_prompt: "Use $ops-mirror to compile my latest recorded workflow."
+policy:
+  allow_implicit_invocation: true

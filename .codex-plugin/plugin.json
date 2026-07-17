@@ -1,0 +1,25 @@
+{
+  "name": "ops-mirror",
+  "version": "0.1.0",
+  "description": "Turn demonstrated operations into reviewable, deterministic workflows with approvals and audit evidence.",
+  "author": {
+    "name": "Ops Mirror Team"
+  },
+  "license": "MIT",
+  "keywords": ["automation", "operations", "workflow", "audit", "playbook"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Ops Mirror",
+    "shortDescription": "Show it once. Replay it with proof.",
+    "longDescription": "Ops Mirror records an operational process, asks Codex to turn it into an editable workflow, and replays it locally with human approval gates and a verifiable audit trail.",
+    "developerName": "Ops Mirror Team",
+    "category": "Productivity",
+    "capabilities": ["Interactive", "Write"],
+    "defaultPrompt": [
+      "Compile my latest Ops Mirror recording.",
+      "Validate my Ops Mirror workflow.",
+      "Repair the most recent failed Ops Mirror run."
+    ],
+    "brandColor": "#18A67A"
+  }
+}

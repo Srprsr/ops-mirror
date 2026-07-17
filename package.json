@@ -1,0 +1,17 @@
+{
+  "name": "ops-mirror",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local-first demonstrated-workflow compiler and verified runner for Codex.",
+  "scripts": {
+    "start": "node ./skills/ops-mirror/scripts/ops_mirror.mjs serve",
+    "demo": "node ./skills/ops-mirror/scripts/ops_mirror.mjs run-demo INV-1043 --approve",
+    "test": "node --test",
+    "validate:workflow": "node ./skills/ops-mirror/scripts/ops_mirror.mjs validate"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

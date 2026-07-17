@@ -1,0 +1,131 @@
+{
+  "version": "1.0",
+  "id": "invoice-processing",
+  "name": "Process supplier invoice",
+  "description": "Capture an invoice, create a ledger expense, and archive the source with approval for high-value writes.",
+  "trigger": {
+    "type": "manual",
+    "source": "Vendor Inbox.invoice"
+  },
+  "inputs": {
+    "recordType": "invoice",
+    "required": [
+      "id",
+      "vendor",
+      "amount",
+      "currency",
+      "dueDate",
+      "category"
+    ]
+  },
+  "steps": [
+    {
+      "id": "select-invoice",
+      "type": "select_record",
+      "label": "Select the next unprocessed invoice",
+      "source": "Vendor Inbox"
+    },
+    {
+      "id": "extract-vendor",
+      "type": "extract",
+      "label": "Capture invoice vendor",
+      "field": "vendor",
+      "from": "invoice.vendor"
+    },
+    {
+      "id": "extract-amount",
+      "type": "extract",
+      "label": "Capture invoice amount",
+      "field": "amount",
+      "from": "invoice.amount"
+    },
+    {
+      "id": "extract-currency",
+      "type": "extract",
+      "label": "Capture invoice currency",
+      "field": "currency",
+      "from": "invoice.currency"
+    },
+    {
+      "id": "extract-due-date",
+      "type": "extract",
+      "label": "Capture invoice dueDate",
+      "field": "dueDate",
+      "from": "invoice.dueDate"
+    },
+    {
+      "id": "extract-category",
+      "type": "extract",
+      "label": "Capture invoice category",
+      "field": "category",
+      "from": "invoice.category"
+    },
+    {
+      "id": "approve-high-value",
+      "type": "approval",
+      "label": "Approve high-value invoice",
+      "condition": {
+        "field": "amount",
+        "operator": "greater_than",
+        "value": 1000
+      },
+      "reason": "Financial write exceeds the delegated approval threshold."
+    },
+    {
+      "id": "create-expense",
+      "type": "create_record",
+      "label": "Create the expense record",
+      "app": "Ledger",
+      "recordType": "expense",
+      "fields": [
+        "vendor",
+        "amount",
+        "currency",
+        "dueDate",
+        "category"
+      ]
+    },
+    {
+      "id": "archive-invoice",
+      "type": "update_record",
+      "label": "Archive the processed invoice",
+      "app": "Vendor Inbox",
+      "change": {
+        "field": "status",
+        "value": "archived"
+      }
+    },
+    {
+      "id": "verify-result",
+      "type": "verify",
+      "label": "Verify expense and source status",
+      "checks": [
+        "ledger_record_created",
+        "source_archived"
+      ]
+    }
+  ],
+  "safety": {
+    "allowedApps": [
+      "Vendor Inbox",
+      "Ledger"
+    ],
+    "approvalPolicy": "Pause before financial writes above the configured threshold.",
+    "failClosed": true
+  },
+  "metadata": {
+    "compiler": "ops-mirror-local-baseline",
+    "sourceRecording": "recording-1784323363078",
+    "createdAt": "2026-07-17T21:22:48.473Z",
+    "apiRequired": false
+  },
+  "codexReview": {
+    "status": "reviewed",
+    "notes": [
+      "Field mappings are limited to the declared invoice schema.",
+      "Financial writes above EUR 1,000 require explicit approval.",
+      "The final verification step checks both the ledger record and source archive state."
+    ],
+    "reviewedAt": "2026-07-17T12:00:00.000Z"
+  }
+}
